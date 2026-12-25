@@ -74,7 +74,7 @@ LeukoLab-UAP/
 └── start.ps1                      # Menjalankan Laravel + Python
 ```
 
-Arsitektur request aplikasi:
+Arsitektur request aplikasi (mode server lama):
 
 ```text
 Browser
@@ -87,6 +87,18 @@ Flask inference service (127.0.0.1:5001)
   │  preprocessing → model → probabilitas → Grad-CAM → PDF
   ▼
 Browser menerima JSON hasil dan laporan PDF
+```
+
+Mode deployment browser yang dipakai halaman Analisis:
+
+```text
+Browser
+  │  memuat model.json dan shard .bin saat analisis pertama
+  ▼
+TensorFlow.js di browser
+  │  prediksi → Grad-CAM → laporan PDF
+  ▼
+Browser menerima hasil tanpa mengirim gambar ke server
 ```
 
 ## 3. Instalasi dan cara menjalankan
@@ -285,6 +297,14 @@ python check_e2e.py
 
 Verifikasi terakhir proyek mencakup 8 tes Laravel dengan 47 assertion, inferensi model asli untuk CNN dan MobileNetV2, konsistensi probabilitas setelah Grad-CAM, PDF satu halaman yang valid, lightbox Grad-CAM, kecocokan PDF/JSON dengan hasil layar, responsif pada lebar 390/768/1440 piksel, serta penghapusan laporan lama saat input berubah. Input pada smoke test adalah gambar sintetis sehingga pengujian tersebut memverifikasi fungsi aplikasi, bukan mengukur ulang akurasi dataset.
 
+### Mode deployment browser
+
+Halaman Analisis sekarang menjalankan model TensorFlow.js langsung di browser. Artefak model berada di `laravel/public/models/` dalam bentuk `model.json` dan shard `.bin`. Model baru diunduh saat pertama kali dipilih, kemudian disimpan ke IndexedDB dengan cache key berversi. Analisis berikutnya pada perangkat yang sama menggunakan model tersimpan dan tidak mengirim gambar ke server.
+
+TensorFlow.js dan jsPDF disertakan secara lokal di `laravel/public/vendor/`, sehingga deployment tidak bergantung pada CDN. Grad-CAM dan laporan PDF juga dibuat di browser. Layanan Flask di `app.py` tetap tersedia untuk pengujian lokal atau mode server lama, tetapi tidak diperlukan oleh halaman web browser.
+
+Untuk Hostinger Premium, masuk ke `public_html`, upload seluruh isi folder `laravel` (bukan folder `laravel`-nya), lalu biarkan folder `public` tetap berada di dalamnya. Folder `outputs` dapat diletakkan di `public_html/outputs`; controller akan menemukannya otomatis. Folder `public/models` dan `public/vendor` wajib ikut di-upload. Tambahkan rewrite `public_html/.htaccess` menuju folder `public`, lalu tidak perlu menjalankan `app.py` atau memasang TensorFlow di hosting tersebut.
+
 ## 10. Repository GitHub dan live demo
 
 ### Repository
@@ -310,16 +330,9 @@ GitHub repository: https://github.com/<username>/LeukoLab-UAP
 
 ### Live demo
 
-Demo yang tersedia pada workspace ini berjalan secara lokal:
-
+- **Live demo:** [https://leukolab.arthabuanaprimacoal.com/](https://leukolab.arthabuanaprimacoal.com/)
 - **Local demo:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- **Inference health check:** [http://127.0.0.1:8000/model-status](http://127.0.0.1:8000/model-status)
-
-Aplikasi belum dipublikasikan ke hosting publik, sehingga belum ada URL live yang dapat diakses dari internet. Setelah deployment selesai, ganti baris berikut dengan URL tersebut:
-
-```text
-Live demo: https://<deployment-domain>/
-```
+- **Local inference health check:** [http://127.0.0.1:8000/model-status](http://127.0.0.1:8000/model-status)
 
 ## 11. Batasan dan pengembangan berikutnya
 
