@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('title', 'Grad-CAM')
+@section('content')
+<div class="page-heading inner-heading"><div><div class="eyebrow">MEMAHAMI PREDIKSI</div><h1>Visualisasi Grad-CAM<span>.</span></h1><p>Eksplorasi area citra yang berkontribusi pada keluaran model.</p></div></div>
+<section id="explainability" class="section-block explain-section"><div class="explain-copy"><div class="eyebrow">03 / EXPLAINABLE AI</div><h2>Lihat apa yang<br><em>dilihat model.</em></h2><p>Visualisasi Grad-CAM memperlihatkan area citra yang berkontribusi pada prediksi model, sehingga hasilnya dapat dieksplorasi lebih jauh.</p><span class="explain-pill">GRADIENT-WEIGHTED CLASS ACTIVATION</span><p class="artifact-note">Arsip eksperimen dari outputs/gradcam.png. Visualisasi ini berasal dari notebook, bukan dari gambar yang baru diunggah.</p></div><div class="gradcam-frame">@if(in_array('gradcam.png', $artifacts))<button data-lightbox="{{ route('artifact', 'gradcam.png') }}" aria-label="Perbesar hasil Grad-CAM"><img src="{{ route('artifact', 'gradcam.png') }}" loading="lazy" alt="Perbandingan citra asli dan Grad-CAM CNN serta MobileNetV2"><span>Eksplorasi Grad-CAM ↗</span></button>@else<p>File Grad-CAM belum tersedia.</p>@endif</div></section>
+
+<div class="info-grid"><article class="info-card"><span class="eyebrow">CARA MEMBACA</span><h3>Perhatikan area yang disorot</h3><p>Bandingkan citra input dengan peta aktivasi untuk melihat kontribusi positif relatif terhadap kelas prediksi. Grad-CAM bukan segmentasi sel atau diagnosis.</p></article><article class="info-card"><span class="eyebrow">COBA GAMBAR SENDIRI</span><h3>Grad-CAM untuk gambarmu</h3><p>Unggah citra di halaman Analisis Sel untuk memperoleh prediksi dan Grad-CAM baru dari CNN atau MobileNetV2, lalu unduh laporan PDF.</p><a class="outline-button" href="{{ route('analysis') }}" style="margin-top:18px">Analisis &amp; buat laporan <svg><use href="#i-arrow"/></svg></a></article></div>
+
+@endsection

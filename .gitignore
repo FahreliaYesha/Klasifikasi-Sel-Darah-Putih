@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.log
+laravel/.env
+laravel/vendor/
+laravel/node_modules/
+laravel/storage/framework/views/*.php

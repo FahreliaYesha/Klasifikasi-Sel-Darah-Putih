@@ -1,0 +1,4 @@
+-r requirements.txt
+playwright>=1.50,<2
+pypdf>=6,<7
+pypdfium2>=4,<6
