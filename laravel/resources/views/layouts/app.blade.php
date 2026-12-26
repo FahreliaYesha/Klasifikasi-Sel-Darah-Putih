@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="LeukoLab, eksplorasi klasifikasi sel darah putih dengan CNN dan MobileNetV2."><title>@yield('title') · LeukoLab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230A3323'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23839958' stroke-width='3'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23F7F4D5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="{{ asset('lab.css').'?v=2' }}"><link rel="stylesheet" href="{{ asset('pages.css').'?v=5' }}"><script src="{{ asset('lab.js').'?v=3' }}" defer></script></head><body data-page="{{ request()->route()->getName() }}">
+<link rel="stylesheet" href="{{ asset('lab.css').'?v=2' }}"><link rel="stylesheet" href="{{ asset('pages.css').'?v=6' }}"><script src="{{ asset('vendor/jspdf.umd.min.js').'?v=1' }}" defer></script><script src="{{ asset('lab.js').'?v=19' }}" defer></script></head><body data-page="{{ request()->route()->getName() }}">
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 12h18"/><circle cx="12" cy="12" r="5"/></symbol>

@@ -7,6 +7,10 @@
         "dev": "vite"
     },
     "devDependencies": {
+        "@tensorflow/tfjs-backend-cpu": "^4.22.0",
+        "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+        "@tensorflow/tfjs-core": "^4.22.0",
+        "@tensorflow/tfjs-layers": "^4.22.0",
         "@tailwindcss/vite": "^4.0.0",
         "axios": "^1.11.0",
         "concurrently": "^9.0.1",

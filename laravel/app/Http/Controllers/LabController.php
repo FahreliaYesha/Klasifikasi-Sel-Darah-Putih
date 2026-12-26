@@ -6,7 +6,15 @@ use Illuminate\Support\Facades\Http;
 class LabController extends Controller
 {
     private const FILES = ['cm_CNN.png','cm_MobileNetV2.png','kurva_CNN.png','kurva_MobileNetV2.png','gradcam.png','perbandingan.csv'];
-    private function path(string $file): string { return dirname(base_path()).'/outputs/'.$file; }
+    private function path(string $file): string {
+        $candidates = [
+            dirname(base_path()).'/outputs/'.$file,
+            base_path('outputs/'.$file),
+            public_path('outputs/'.$file),
+        ];
+        foreach ($candidates as $candidate) if (is_file($candidate)) return $candidate;
+        return $candidates[1];
+    }
     public function index(Request $request) {
         $metrics = [];
         if (is_file($this->path('perbandingan.csv')) && ($handle = fopen($this->path('perbandingan.csv'), 'r'))) {

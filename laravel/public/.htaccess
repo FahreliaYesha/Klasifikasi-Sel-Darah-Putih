@@ -23,3 +23,23 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Keep immutable TensorFlow.js weight shards in the browser cache. The model
+# manifest remains short-lived so a future model deployment can be detected.
+<IfModule mod_headers.c>
+    <FilesMatch "\.bin$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.wasm$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "model\.json$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+      <FilesMatch "\.worker\.js$">
+        Header set Cache-Control "public, max-age=3600"
+      </FilesMatch>
+      <FilesMatch "predict\.worker\.js$">
+        Header set Cache-Control "public, max-age=3600"
+      </FilesMatch>
+</IfModule>
